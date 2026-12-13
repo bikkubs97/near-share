@@ -1,6 +1,6 @@
 # Near Share for macOS
 
-I vibe coded Near Share as a hobby project for personal use. I built it for simple, everyday tasks like sending a photo from my Android phone to my Mac or sharing a PDF back over Wi-Fi. It’s experimental, so keep a copy of anything important.
+Near Share is an AI-assisted hobby project for personal use. It’s designed for simple, everyday tasks like sending a photo from an Android phone to a Mac or sharing a PDF over Wi-Fi. It’s experimental, so keep a copy of anything important.
 
 ![Near Share for macOS showing file sharing, clipboard and links, receive instructions, and save location](assets/near-share-screenshot.png)
 
