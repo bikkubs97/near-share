@@ -1,0 +1,45 @@
+name: Build latest macOS DMG
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Install USB build dependencies
+        run: brew install libmtp
+      - name: Build app and disk image
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run package
+          hdiutil create -volname "Near Share" -srcfolder "../dist/Near Share.app" -ov -format UDZO "../dist/Near Share.dmg"
+      - name: Replace latest release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest --json tagName >/dev/null 2>&1; then
+            gh release delete-asset latest "Near Share.dmg" --yes || true
+          else
+            git tag latest
+            git push origin latest
+            gh release create latest --title "Latest Near Share build" --notes "Latest automatically built macOS version. Download Near Share.dmg." --latest
+          fi
+          gh release upload latest "dist/Near Share.dmg" --clobber
+          gh release edit latest --title "Latest Near Share build" --notes "Latest automatically built macOS version. Download Near Share.dmg." --latest
+

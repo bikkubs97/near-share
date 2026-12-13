@@ -1,0 +1,33 @@
+{
+  "name": "near-share",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "esbuild ui.jsx --bundle --outfile=dist/ui.js && tailwindcss -i style.css -o dist/style.css",
+    "start": "npm run build && env -u ELECTRON_RUN_AS_NODE electron .",
+    "smoke": "npm run build && env -u ELECTRON_RUN_AS_NODE electron . --smoke",
+    "package": "npm run engine && npm run usb && npm run build && node package-mac.js",
+    "engine": "swift build --package-path ../NearShare -c release",
+    "usb": "node usb/build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "electron": "^45.7.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
